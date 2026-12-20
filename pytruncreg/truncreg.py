@@ -103,7 +103,7 @@ def truncreg(formula, data, point, direction, scaled=False, iterlim=50):
     start_sigma = np.array([np.std(linmod[1])])
     start = np.concatenate([start_beta, start_sigma])
 
-    lower_bounds = [np.NINF] * (len(start) - 1) + [1e-4]
+    lower_bounds = [-np.inf] * (len(start) - 1) + [1e-4]
     upper_bounds = [np.inf] * len(start)
     bounds = Bounds(lower_bounds, upper_bounds)
 
